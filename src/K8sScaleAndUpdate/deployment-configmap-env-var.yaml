@@ -13,11 +13,12 @@ spec:
     spec:
       containers:
       - name: hello-world
-        image: us.icr.io/<my_namespace>/hello-world:3
+        image: hello-world-k8s:v3
         ports:
         - containerPort: 8080
         envFrom:
         - configMapRef:
             name: app-config
-      imagePullSecrets:
-        - name: icr
+      # Uncomment and configure if using private registry
+      # imagePullSecrets:
+      #   - name: your-registry-secret

@@ -21,7 +21,7 @@ spec:
         run: hello-world
     spec:
       containers:
-      - image: us.icr.io/<my_namespace>/hello-world:1
+      - image: hello-world-k8s:v1
         imagePullPolicy: Always
         name: hello-world
         ports:
@@ -34,8 +34,9 @@ spec:
           requests:
             cpu: 1m
             memory: 10Mi   
-      imagePullSecrets:
-      - name: icr
+      # Uncomment and configure if using private registry
+      # imagePullSecrets:
+      # - name: your-registry-secret
       dnsPolicy: ClusterFirst
       restartPolicy: Always
       securityContext: {}
